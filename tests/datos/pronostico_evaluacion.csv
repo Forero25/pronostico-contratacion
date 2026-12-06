@@ -1,0 +1,3 @@
+"modelo","predicciones","mape","mediana_ape","cobertura_80","elegido"
+"Estacional",2,0.075,0.075,1,"no"
+"Estacional con calendario electoral",2,0.05,0.05,1,"si"

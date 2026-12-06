@@ -1,11 +1,11 @@
 name: Manifiesto para Posit Connect Cloud
 # Posit Connect Cloud necesita un manifest.json con la versión de R y de cada paquete.
-# Este flujo instala los paquetes desde Posit Package Manager, prueba que la app arranque
-# y que lea los datos publicados, y actualiza manifest.json si cambió.
+# Este flujo instala los paquetes desde Posit Package Manager, corre las pruebas del modelo,
+# prueba que la app arranque y que lea los datos publicados, y actualiza manifest.json si cambió.
 on:
   push:
     branches: [main]
-    paths: ["app.R", "R/**", ".github/workflows/manifest.yml"]
+    paths: ["app.R", "R/**", "tests/**", ".github/workflows/manifest.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,6 +20,10 @@ jobs:
           use-public-rspm: true
       - name: Instalar paquetes
         run: Rscript -e 'install.packages(c("shiny", "bslib", "plotly", "rsconnect"))'
+      - name: Pruebas del modelo y de la lectura de datos (sintéticas, sin red)
+        env:
+          LC_ALL: C.UTF-8
+        run: Rscript tests/pruebas.R
       - name: Probar que la app arranque y lea los datos
         run: |
           Rscript -e 'source("R/modelo.R"); source("R/datos.R"); d <- cargar_datos(); stopifnot(nrow(d$serie) > 60); f <- pronosticar(d$elegido, d$serie, 12, d$anios_eleccion); stopifnot(nrow(f$tabla) == 12, all(f$tabla$pronostico > 0)); cat("Datos hasta", format(max(d$serie$fecha)), "- 12 meses:", round(sum(f$tabla$pronostico)), "contratos\n")'

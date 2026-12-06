@@ -30,6 +30,14 @@ shiny::runApp()
 
 `manifest.json` lo genera el flujo de GitHub Actions con `rsconnect::writeManifest()` después de probar que la app arranca. Posit Connect Cloud lo usa para instalar la misma versión de R y de cada paquete, y vuelve a publicar la app con cada push a `main`.
 
+## Pruebas
+
+```sh
+Rscript tests/pruebas.R
+```
+
+Diez pruebas en R base, sin red y con datos sintéticos: los regresores del calendario electoral, los efectos por mes, el ingenuo estacional, que el modelo recupere unos efectos electorales simulados de antemano, el orden y el ancho del intervalo, y que la lectura de datos descarte el mes incompleto y agregue la próxima elección presidencial. Necesitan una sesión en UTF-8 (el calendario trae tildes); el flujo de GitHub Actions las corre antes de publicar.
+
 ## Limitaciones
 
 - Cuenta contratos, no pesos.

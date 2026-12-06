@@ -1,0 +1,5 @@
+fecha,anio,mes_numero,mes,anio_mes,tipo_anio,eleccion_presidencial
+2018-01-01,2018,1,ene,2018-01,Año completo,Año de elección presidencial
+2018-02-01,2018,2,feb,2018-02,Año completo,Año de elección presidencial
+2020-01-01,2020,1,ene,2020-01,Año completo,Otro año
+2022-01-01,2022,1,ene,2022-01,Año completo,Año de elección presidencial
