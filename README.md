@@ -2,7 +2,9 @@
 
 App Shiny en R que pronostica cuántos contratos firmará el Estado colombiano en SECOP II en los próximos meses, y deja ver cómo se eligió el modelo.
 
-**App publicada:** [Posit Connect Cloud](https://connect.posit.cloud/forero25)
+**App publicada:** [Posit Connect Cloud](https://01a1edc2-accd-70ce-9f5b-3c272d3a195f.share.connect.posit.cloud/) · [perfil en Posit](https://connect.posit.cloud/forero25)
+
+**Artículo:** [Escritos · Un tablero de Power BI que se puede auditar, con pronóstico en R](https://nicolasforero.pages.dev/escritos/tablero-power-bi/) · [English](https://nicolasforero.pages.dev/en/writing/power-bi-dashboard/). El artículo explica el modelo con las cifras de un corte; la app muestra las del día.
 
 ## Qué tiene
 
