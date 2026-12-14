@@ -38,7 +38,7 @@ shiny::runApp()
 Rscript tests/pruebas.R
 ```
 
-Diez pruebas en R base, sin red y con datos sintéticos: los regresores del calendario electoral, los efectos por mes, el ingenuo estacional, que el modelo recupere unos efectos electorales simulados de antemano, el orden y el ancho del intervalo, y que la lectura de datos descarte el mes incompleto y agregue la próxima elección presidencial. Necesitan una sesión en UTF-8 (el calendario trae tildes); el flujo de GitHub Actions las corre antes de publicar.
+Diez pruebas en R base, sin red y con datos sintéticos: los regresores del calendario electoral, los efectos por mes, el ingenuo estacional, que el modelo recupere unos efectos electorales simulados de antemano, el orden y el ancho del intervalo, y que la lectura de datos descarte el mes incompleto y agregue la próxima elección presidencial. Necesitan una sesión en UTF-8 (el calendario trae tildes); el flujo de GitHub Actions las corre antes de publicar. Cada lunes el mismo flujo vuelve a correr las pruebas y a arrancar la app contra los datos publicados ese día, sin tocar el manifiesto, para avisar si un cambio en los CSV del observatorio la rompe.
 
 ## Limitaciones
 

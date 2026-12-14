@@ -2,10 +2,14 @@ name: Manifiesto para Posit Connect Cloud
 # Posit Connect Cloud necesita un manifest.json con la versión de R y de cada paquete.
 # Este flujo instala los paquetes desde Posit Package Manager, corre las pruebas del modelo,
 # prueba que la app arranque y que lea los datos publicados, y actualiza manifest.json si cambió.
+# Cada lunes corre también sin cambios de código: la app lee los CSV que el observatorio publica a diario, y si su
+# formato cambia la app se rompe sin que nada aquí lo avise. Esa corrida solo prueba; no toca el manifiesto.
 on:
   push:
     branches: [main]
     paths: ["app.R", "R/**", "tests/**", ".github/workflows/manifest.yml"]
+  schedule:
+    - cron: "29 13 * * 1"   # lunes, 8:29 a. m. en Bogotá
   workflow_dispatch:
 permissions:
   contents: write
@@ -33,8 +37,10 @@ jobs:
           kill %1 || true
           ! grep -q "^Error\|Warning: Error" app.log
       - name: Escribir manifest.json
+        if: github.event_name != 'schedule'
         run: Rscript -e 'rsconnect::writeManifest(appPrimaryDoc = "app.R", appFiles = c("app.R", "R/modelo.R", "R/datos.R"))'
       - name: Guardar el manifiesto si cambió
+        if: github.event_name != 'schedule'
         run: |
           if git diff --quiet -- manifest.json && git ls-files --error-unmatch manifest.json >/dev/null 2>&1; then
             echo "El manifiesto no cambió"; exit 0
